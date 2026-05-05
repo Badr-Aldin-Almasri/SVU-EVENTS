@@ -1,0 +1,289 @@
+/* دليل فعاليات الجامعة الافتراضية — ألوان، تخطيط تكميلي، وضع ليلي */
+
+:root {
+  /* هوية زرقاء — متناسقة مع شعار الجامعة الافتراضية السورية */
+  --vu-primary: #0d47a1;
+  --vu-primary-mid: #1565c0;
+  --vu-primary-dark: #0a3a82;
+  --vu-accent: #0288d1;
+  --vu-accent-light: #4fc3f7;
+  --vu-warm: #ffc107;
+  --vu-bg-soft: #f0f7fc;
+  --vu-text: #0d2137;
+  --vu-card-bg: #ffffff;
+  --vu-footer-bg: #0a2540;
+
+  /* توحيد أزرار Bootstrap والشارات مع نفس الأزرق */
+  --bs-primary: #1565c0;
+  --bs-primary-rgb: 21, 101, 192;
+  --bs-link-color: #0d47a1;
+  --bs-link-hover-color: #0a3a82;
+}
+
+/* الوضع الليلي: يُفعَّل عبر class على body من site.js */
+body.theme-dark {
+  --vu-bg-soft: #0c1929;
+  --vu-text: #e3f2fd;
+  --vu-card-bg: #132f4c;
+  --vu-footer-bg: #061524;
+}
+
+body {
+  font-family: "Tajawal", "Cairo", system-ui, sans-serif;
+  color: var(--vu-text);
+  background-color: var(--vu-bg-soft);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* شريط التنقل: تدرج أزرق */
+.navbar-vu {
+  background: linear-gradient(
+    90deg,
+    var(--vu-primary-dark) 0%,
+    var(--vu-primary) 45%,
+    var(--vu-accent) 100%
+  ) !important;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* شعار الجامعة الافتراضية السورية (PNG بخلفية بيضاء) */
+.brand-logo-img {
+  height: 52px;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+  background-color: #fff;
+  border-radius: 0.35rem;
+  padding: 0.2rem 0.4rem;
+}
+
+@media (max-width: 576px) {
+  .brand-logo-img {
+    height: 44px;
+    max-width: 100px;
+  }
+}
+
+/* السلايدر: ارتفاع موحّد للصور */
+.hero-section .carousel-item {
+  min-height: 380px;
+}
+
+.hero-section .carousel-item img {
+  object-fit: cover;
+  height: 380px;
+  filter: brightness(0.7);
+}
+
+.hero-section .carousel-caption {
+  background: rgba(15, 23, 42, 0.55);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  bottom: 2rem;
+}
+
+/* شبكة صور التصنيفات: يكمّلها Bootstrap row/col في index.html */
+.category-image-grid {
+  align-items: stretch;
+}
+
+.section-title {
+  font-weight: 700;
+  color: var(--vu-primary-dark);
+  margin-bottom: 1.25rem;
+}
+
+body.theme-dark .section-title {
+  color: #90caf9;
+}
+
+/* بطاقات التصنيف */
+.category-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(13, 71, 161, 0.22);
+}
+
+.category-card img {
+  height: 140px;
+  object-fit: cover;
+}
+
+.event-card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+body.theme-dark .card {
+  background-color: var(--vu-card-bg);
+  color: var(--vu-text);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.page-header {
+  background: linear-gradient(
+    135deg,
+    var(--vu-primary-dark) 0%,
+    var(--vu-primary-mid) 50%,
+    var(--vu-accent) 100%
+  );
+  color: #fff;
+  padding: 2.5rem 0;
+  margin-bottom: 2rem;
+  border-radius: 0 0 1rem 1rem;
+}
+
+/* ترويسات خفيفة (اتصل بنا، عن الدليل، الفعاليات): شريط أقصر ولون أفتح */
+.page-header.page-header-soft {
+  background: linear-gradient(
+    135deg,
+    #e8f4fc 0%,
+    #d2e8f9 45%,
+    #b8daf5 100%
+  );
+  color: var(--vu-text);
+  padding: 0.85rem 0;
+  margin-bottom: 1.25rem;
+  border-radius: 0 0 0.65rem 0.65rem;
+  box-shadow: 0 1px 0 rgba(13, 71, 161, 0.08);
+}
+
+body.theme-dark .page-header.page-header-soft {
+  background: linear-gradient(
+    135deg,
+    #1a3a5c 0%,
+    #1e4976 100%
+  );
+  color: #e3f2fd;
+  box-shadow: none;
+}
+
+body.theme-dark .page-header.page-header-soft .text-muted {
+  color: rgba(227, 242, 253, 0.78) !important;
+}
+
+footer.site-footer {
+  background: var(--vu-footer-bg);
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 3rem;
+  padding: 2rem 0;
+}
+
+footer.site-footer a {
+  color: var(--vu-warm);
+}
+
+footer.site-footer a:hover {
+  color: #fff;
+}
+
+/* خريطة OpenStreetMap (iframe) في صفحة التفاصيل */
+.map-embed-osm {
+  width: 100%;
+  height: 360px;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #e8f4fc;
+}
+
+/* معرض صور مصغّر */
+.gallery-thumb {
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 0.35rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-thumb:hover,
+.gallery-thumb:focus-visible {
+  border-color: var(--vu-accent);
+  transform: scale(1.02);
+}
+
+/* أزرار التصنيف السريع: مجموعة بـ flex-wrap (تجاوب الجوال) */
+.category-quick-actions {
+  align-items: center;
+}
+
+/* زر العودة لأعلى */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 1080;
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(13, 71, 161, 0.4);
+}
+
+.scroll-top-btn.visible {
+  display: flex;
+}
+
+/* فريق العمل: صف واحد؛ تمرير أفقي على الشاشات الضيقة */
+.team-cards-one-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+#section-team .team-card-wrap {
+  flex: 0 0 min(200px, 82vw);
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .team-cards-one-row {
+    overflow-x: visible;
+  }
+
+  #section-team .team-card-wrap {
+    flex: 1 1 0;
+  }
+}
+
+/* صور بطاقات فريق العمل (عن الدليل): إظهار الصورة كاملة دون قص الجوانب/الرأس */
+#section-team .card-img-top {
+  height: 260px;
+  width: 100%;
+  object-fit: contain;
+  object-position: center center;
+  background-color: #e8eef4;
+}
+
+body.theme-dark #section-team .card-img-top {
+  background-color: #1a3352;
+}
+
+@media (max-width: 576px) {
+  .hero-section .carousel-item,
+  .hero-section .carousel-item img {
+    min-height: 260px;
+    height: 260px;
+  }
+
+  #section-team .card-img-top {
+    height: 220px;
+  }
+}
